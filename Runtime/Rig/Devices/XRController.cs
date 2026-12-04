@@ -66,7 +66,12 @@ namespace WezzelNL.XRKit.Runtime.Rig.Devices
 
 		private void ConnectInputDevice()
 		{
-			if(!inputDevice.isValid) inputDevice = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+			if(!inputDevice.isValid) inputDevice = InputDevices.GetDeviceAtXRNode(Hand switch
+			{
+				XRHand.LeftHand => XRNode.LeftHand,
+				XRHand.RightHand => XRNode.RightHand,
+				_ => throw new ArgumentOutOfRangeException()
+			});
 			if(!inputDevice.isValid)
 			{
 				Debug.LogWarning("Controller input unavailable, the xr controller device is not supported or unity failed to fetch the device.");
@@ -124,7 +129,7 @@ namespace WezzelNL.XRKit.Runtime.Rig.Devices
 		public bool TryRumble(float amplitude, float duration)
 		{
 			if(!inputDevice.isValid) return false;
-			if (SupportsHapticsImpulse) return false;
+			if (!SupportsHapticsImpulse) return false;
 			
 			inputDevice.SendHapticImpulse(0, Mathf.Clamp01(amplitude), duration);
 			return true;
@@ -239,7 +244,7 @@ namespace WezzelNL.XRKit.Runtime.Rig.Devices
 		public bool TryGetSecondaryButtonTouched(out bool value)
 		{
 			value = false;
-			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.primaryTouch, out value);
+			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.secondaryTouch, out value);
 		}
 		
 		public bool TryGetMenuButtonPressed(out bool value)
