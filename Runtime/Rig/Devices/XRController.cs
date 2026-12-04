@@ -74,8 +74,6 @@ namespace WezzelNL.XRKit.Runtime.Rig.Devices
 			}
 
 			SupportsHapticsImpulse = inputDevice.TryGetHapticCapabilities(out var capabilities) && capabilities.supportsImpulse;
-			
-			
 		}
 		
 		private void DisconnectInputDevice()
@@ -84,9 +82,6 @@ namespace WezzelNL.XRKit.Runtime.Rig.Devices
 			SupportsHapticsCurve = false;
 			SupportsHapticsImpulse = false;
 		}
-
-		
-		
 		
 		private void OnPositionTracked(InputAction.CallbackContext ctx)
 		{
@@ -163,7 +158,7 @@ namespace WezzelNL.XRKit.Runtime.Rig.Devices
 			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.primary2DAxis, out value);
 		}
 
-		public bool TryGetJoystickDown(out bool value)
+		public bool TryGetJoystickPressed(out bool value)
 		{
 			value = false;
 			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.primary2DAxisClick, out value);
@@ -181,7 +176,7 @@ namespace WezzelNL.XRKit.Runtime.Rig.Devices
 			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.trigger, out value);
 		}
 		
-		public bool TryGetTriggerDown(out bool value)
+		public bool TryGetTriggerPressed(out bool value)
 		{
 			value = false;
 			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.triggerButton, out value);
@@ -193,7 +188,7 @@ namespace WezzelNL.XRKit.Runtime.Rig.Devices
 			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.grip, out value);
 		}
 		
-		public bool TryGetGripDown(out bool value)
+		public bool TryGetGripPressed(out bool value)
 		{
 			value = false;
 			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.gripButton, out value);
@@ -203,9 +198,9 @@ namespace WezzelNL.XRKit.Runtime.Rig.Devices
 		/// Depends on your headset AND RUNTIME (for some reason....)
 		/// For more details see https://docs.unity3d.com/6000.2/Documentation/Manual/xr_input.html
 		/// </summary>
-		/// <param name="value">If the button is down</param>
+		/// <param name="value">If the button is pressed</param>
 		/// <returns>If the read was successful or not</returns>
-		public bool TryGetPrimaryButtonDown(out bool value)
+		public bool TryGetPrimaryButtonPressed(out bool value)
 		{
 			value = false;
 			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.primaryButton, out value);
@@ -227,9 +222,9 @@ namespace WezzelNL.XRKit.Runtime.Rig.Devices
 		/// Depends on your headset AND RUNTIME (for some reason....)
 		/// For more details see https://docs.unity3d.com/6000.2/Documentation/Manual/xr_input.html
 		/// </summary>
-		/// <param name="value">If the button is down</param>
+		/// <param name="value">If the button is pressed</param>
 		/// <returns>If the read was successful or not</returns>
-		public bool TryGetSecondaryButtonDown(out bool value)
+		public bool TryGetSecondaryButtonPressed(out bool value)
 		{
 			value = false;
 			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.secondaryButton, out value);
@@ -247,7 +242,7 @@ namespace WezzelNL.XRKit.Runtime.Rig.Devices
 			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.primaryTouch, out value);
 		}
 		
-		public bool TryGetMenuButtonDown(out bool value)
+		public bool TryGetMenuButtonPressed(out bool value)
 		{
 			value = false;
 			return inputDevice.isValid && inputDevice.TryGetFeatureValue(CommonUsages.menuButton, out value);
